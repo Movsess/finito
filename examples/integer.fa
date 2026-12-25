@@ -1,0 +1,53 @@
+# Recognizes decimal integers with an optional sign: -12, 7, +300
+Recognizer Integer {
+    states: begin, sign, digits;
+    start:  begin;
+    accept: digits;
+
+    begin -- '+' -> sign;
+    begin -- '-' -> sign;
+
+    begin -- '0' -> digits;  begin -- '1' -> digits;  begin -- '2' -> digits;
+    begin -- '3' -> digits;  begin -- '4' -> digits;  begin -- '5' -> digits;
+    begin -- '6' -> digits;  begin -- '7' -> digits;  begin -- '8' -> digits;
+    begin -- '9' -> digits;
+
+    sign -- '0' -> digits;  sign -- '1' -> digits;  sign -- '2' -> digits;
+    sign -- '3' -> digits;  sign -- '4' -> digits;  sign -- '5' -> digits;
+    sign -- '6' -> digits;  sign -- '7' -> digits;  sign -- '8' -> digits;
+    sign -- '9' -> digits;
+
+    digits -- '0' -> digits;  digits -- '1' -> digits;  digits -- '2' -> digits;
+    digits -- '3' -> digits;  digits -- '4' -> digits;  digits -- '5' -> digits;
+    digits -- '6' -> digits;  digits -- '7' -> digits;  digits -- '8' -> digits;
+    digits -- '9' -> digits;
+}
+
+# Removes leading/trailing spaces around a number.
+Modifier Trim {
+    states: before, inside, after;
+    start:  before;
+
+    before -- ' ' / "" -> before;
+    before -- '-' / "-" -> inside;
+    before -- '+' / "+" -> inside;
+    before -- '0' / "0" -> inside;  before -- '1' / "1" -> inside;
+    before -- '2' / "2" -> inside;  before -- '3' / "3" -> inside;
+    before -- '4' / "4" -> inside;  before -- '5' / "5" -> inside;
+    before -- '6' / "6" -> inside;  before -- '7' / "7" -> inside;
+    before -- '8' / "8" -> inside;  before -- '9' / "9" -> inside;
+
+    inside -- '0' / "0" -> inside;  inside -- '1' / "1" -> inside;
+    inside -- '2' / "2" -> inside;  inside -- '3' / "3" -> inside;
+    inside -- '4' / "4" -> inside;  inside -- '5' / "5" -> inside;
+    inside -- '6' / "6" -> inside;  inside -- '7' / "7" -> inside;
+    inside -- '8' / "8" -> inside;  inside -- '9' / "9" -> inside;
+    inside -- ' ' / "" -> after;
+
+    after -- ' ' / "" -> after;
+}
+
+run Integer on "-42";
+run Integer on "+";
+run Integer on "12a";
+run Trim, Integer on "   +300  ";

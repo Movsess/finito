@@ -1,0 +1,54 @@
+# Binary strings with an even number of zeros.
+Recognizer EvenZeros {
+    states: even, odd;
+    start:  even;
+    accept: even;
+
+    even -- '0' -> odd;
+    even -- '1' -> even;
+    odd  -- '0' -> even;
+    odd  -- '1' -> odd;
+}
+
+# Binary strings that end with "01".
+Recognizer EndsWith01 {
+    states: q0, q1, q2;
+    start:  q0;
+    accept: q2;
+
+    q0 -- '0' -> q1;
+    q0 -- '1' -> q0;
+    q1 -- '0' -> q1;
+    q1 -- '1' -> q2;
+    q2 -- '0' -> q1;
+    q2 -- '1' -> q0;
+}
+
+# Flips every bit.
+Modifier Invert {
+    states: s;
+    start:  s;
+
+    s -- '0' / '1' -> s;
+    s -- '1' / '0' -> s;
+}
+
+# Removes all spaces and doubles every 'a'.
+Modifier Squeeze {
+    states: s;
+    start:  s;
+
+    s -- ' ' / ""   -> s;
+    s -- 'a' / "aa" -> s;
+    s -- 'b' / "b"  -> s;
+}
+
+run EvenZeros on "1001";
+run EvenZeros on "1000";
+run EndsWith01 on "11101";
+run Invert on "0110";
+run Squeeze on "a b a";
+
+# Pipeline: first invert, then check the result.
+run Invert, EvenZeros on "0110";
+run Invert, EndsWith01 on "0010";

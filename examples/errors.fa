@@ -1,0 +1,22 @@
+# This file intentionally contains semantic errors and warnings.
+Recognizer Broken {
+    states: a, b, b, unused;
+    start:  a;
+    accept: b, c;
+
+    a -- '0'  -> b;
+    a -- '0'  -> a;        # nondeterministic
+    a -- 'xy' -> b;        # symbol must be one character
+    b -- '1' / "1" -> a;   # Recognizer cannot write output
+}
+
+Modifier Lazy {
+    states: s;
+    start:  s;
+    accept: s;             # Modifier cannot have accept states
+
+    s -- 'a' -> s;         # Modifier needs output
+}
+
+run Broken, Lazy on "00";  # Recognizer must be last
+run Missing on "00";       # unknown automaton
